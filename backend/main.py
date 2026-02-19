@@ -18,8 +18,8 @@ app = FastAPI(title="HandScript AI", version="2.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"],
                    allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
-UPLOAD_DIR = Path("uploads"); UPLOAD_DIR.mkdir(exist_ok=True)
-OUTPUT_DIR = Path("outputs"); OUTPUT_DIR.mkdir(exist_ok=True)
+UPLOAD_DIR = Path("uploads"); UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_DIR = Path("outputs"); OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 handwriting_analyzer = HandwritingAnalyzer()
 pdf_generator = PDFGenerator()
@@ -44,7 +44,7 @@ async def upload_handwriting_samples(
 
     session_id = str(uuid.uuid4())
     session_dir = UPLOAD_DIR / session_id
-    session_dir.mkdir(exist_ok=True)
+    session_dir.mkdir(parents=True, exist_ok=True)
 
     saved_files = []
     base64_images = []

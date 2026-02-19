@@ -19,7 +19,7 @@ from io import BytesIO
 
 
 CHAR_CACHE_DIR = Path("char_cache")
-CHAR_CACHE_DIR.mkdir(exist_ok=True)
+CHAR_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 class LetterExtractor:
